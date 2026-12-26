@@ -24,7 +24,7 @@
         <a href="#ban-do">Bản đồ</a>
         <a href="#du-lieu">Nguồn dữ liệu</a>
       </nav>
-      <a class="source-link" href="https://www.gbif.org/country/VN/summary" target="_blank" rel="noopener">Dữ liệu GBIF <span aria-hidden="true">↗</span></a>
+      <div class="header-actions"><a class="source-link" href="https://www.gbif.org/country/VN/summary" target="_blank" rel="noopener">Dữ liệu GBIF <span aria-hidden="true">↗</span></a><button class="outline" id="account-open" type="button">Đăng nhập</button></div>
     </div>
   </header>
   <main id="main">
@@ -68,12 +68,16 @@
     <section id="ban-do" class="map-section">
       <div class="wrap section">
         <div class="section-heading"><div><p class="kicker">PHÂN BỐ ĐỊA LÝ</p><h2>Bản đồ ghi nhận</h2></div>
-          <div class="map-filter"><label for="map-group">Nhóm thủy sinh</label><select id="map-group"><option value="all">Tất cả</option><option value="fish">Cá</option><option value="shrimp">Tôm</option><option value="crab">Cua</option></select></div>
+          <div class="map-filter">
+            <label for="map-group">Nhóm thủy sinh</label><select id="map-group"><option value="all">Tất cả</option><option value="fish">Cá</option><option value="shrimp">Tôm</option><option value="crab">Cua</option></select>
+            <div id="map-base-control" hidden><label for="map-base">Bản đồ nền</label><select id="map-base"><option value="natural">Natural Earth</option><option value="roadmap">Google Maps</option><option value="satellite">Vệ tinh Google</option></select></div>
+          </div>
         </div>
         <p class="section-copy">Chọn một điểm trên bản đồ hoặc một bản ghi trong danh sách để xem nguồn.</p>
         <div class="map-layout">
           <div class="map-panel">
             <canvas id="map" aria-label="Bản đồ các điểm ghi nhận. Có thể chọn các điểm bằng danh sách bản ghi bên cạnh."></canvas>
+            <div id="google-map" hidden></div>
             <div class="map-zoom" role="group" aria-label="Thu phóng bản đồ">
               <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
               <button type="button" id="zoom-out" aria-label="Thu nhỏ">−</button>
@@ -89,6 +93,7 @@
             <div id="record-list" tabindex="0" aria-label="Danh sách bản ghi"></div>
           </aside>
         </div>
+        <p id="map-base-status" class="muted" role="status" hidden></p>
       </div>
     </section>
     <section id="du-lieu" class="wrap section data-section">
@@ -100,10 +105,32 @@
       <details><summary>Bộ dữ liệu và cách trích dẫn</summary><div id="datasets"></div></details>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>Atlas Thủy Sinh<small>VIỆT NAM</small></span></a><span>Dữ liệu từ <a href="https://www.gbif.org/">GBIF</a> · Ảnh minh họa tạo bằng AI<br><small>Copy right: Lê Quang Tuấn</small></span><a href="#main">Về đầu trang ↑</a></div></footer>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>Atlas Thủy Sinh<small>VIỆT NAM</small></span></a><div class="footer-notes"><small>Copy right: Lê Quang Tuấn</small></div><a href="#main">Về đầu trang ↑</a></div></footer>
   <dialog id="species-dialog" aria-labelledby="dialog-title">
     <form method="dialog" class="dialog-close"><button aria-label="Đóng chi tiết loài">×</button></form>
     <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Đóng tài khoản">×</button></form>
+    <h2 id="account-title">Tài khoản</h2>
+    <p id="account-status" role="status"></p>
+    <form id="account-form" hidden>
+      <label for="account-username">Tên tài khoản</label>
+      <input id="account-username" name="username" autocomplete="username" required maxlength="32">
+      <label for="account-password">Mật khẩu</label>
+      <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+      <p id="password-help" class="muted" hidden>Tên tài khoản có 3–32 ký tự, dùng chữ không dấu, số hoặc . _ -. Mật khẩu có ít nhất 12 ký tự.</p>
+      <div class="data-actions"><button class="primary" id="account-submit">Đăng nhập</button><button class="outline" id="account-mode" type="button">Tạo tài khoản</button></div>
+    </form>
+    <section id="account-profile" hidden>
+      <p><strong id="account-name"></strong> <span id="account-role" class="badge"></span></p>
+      <div class="data-actions"><button class="outline" id="account-logout" type="button">Đăng xuất</button><button class="outline" id="account-admin" type="button" hidden>Quản lý tài khoản</button></div>
+    </section>
+    <section id="account-admin-panel" hidden>
+      <h3>Phân quyền tài khoản</h3>
+      <div id="account-users"></div>
+      <div class="data-actions"><button class="outline" type="button" id="account-previous" disabled>Trang trước</button><button class="outline" type="button" id="account-next" disabled>Trang sau</button></div>
+    </section>
   </dialog>
   <noscript>Trang cần JavaScript để hiển thị dữ liệu, bộ lọc và bản đồ.</noscript>
 </body>
