@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f33">
+  <meta name="description" content="Tra cứu cá, tôm, cua và các ghi nhận đa dạng sinh học thủy sinh tại Việt Nam từ GBIF.">
+  <title>Atlas Thủy Sinh Việt Nam</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./assets/reef.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" aria-label="Atlas Thủy Sinh Việt Nam, trang chủ"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>Atlas Thủy Sinh<small>VIỆT NAM</small></span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#loai">Khám phá loài</a>
+        <a href="#ban-do">Bản đồ</a>
+        <a href="#du-lieu">Nguồn dữ liệu</a>
+      </nav>
+      <a class="source-link" href="https://www.gbif.org/country/VN/summary" target="_blank" rel="noopener">Dữ liệu GBIF <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <p class="eyebrow"><span></span> CỔNG DỮ LIỆU ĐA DẠNG SINH HỌC</p>
+        <h1>Thế giới thủy sinh<br> <em>Việt Nam</em></h1>
+        <p class="hero-copy">Khám phá các loài cá, tôm và cua qua dữ liệu ghi nhận đa dạng sinh học từ sông ngòi đến vùng biển Việt Nam.</p>
+        <form class="search" id="search" role="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <label class="visually-hidden" for="query">Tìm theo tên loài</label>
+          <input id="query" type="search" placeholder="Nhập tên Việt Nam hoặc tên khoa học…" autocomplete="off">
+          <button type="submit">Tìm kiếm <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <span class="hero-caption">Ảnh minh họa</span>
+    </section>
+    <section class="stats" aria-label="Quy mô bộ dữ liệu demo">
+      <div class="wrap stats-inner">
+        <div><strong id="species-total">—</strong><span>Loài trong danh mục</span></div>
+        <div><strong id="record-total">—</strong><span>Bản ghi có tọa độ</span></div>
+        <div><strong id="dataset-total">—</strong><span>Bộ dữ liệu GBIF</span></div>
+        <div><strong>03</strong><span>Nhóm thủy sinh</span></div>
+      </div>
+    </section>
+    <section id="loai" class="wrap section">
+      <div class="section-heading">
+        <div><p class="kicker">DANH MỤC LOÀI</p><h2>Khám phá các loài</h2></div>
+        <div id="group-filters" class="filters" role="group" aria-label="Lọc theo nhóm thủy sinh">
+          <button data-group="all" aria-pressed="true">Tất cả</button>
+          <button data-group="fish" aria-pressed="false">Cá</button>
+          <button data-group="shrimp" aria-pressed="false">Tôm</button>
+          <button data-group="crab" aria-pressed="false">Cua</button>
+        </div>
+      </div>
+      <p class="section-copy">Tra cứu tên, phân loại và các điểm ghi nhận tại Việt Nam.</p>
+      <div id="search-status" aria-live="polite"></div>
+      <div id="species-grid" class="species-grid" aria-busy="true"><p>Đang tải danh mục loài…</p></div>
+      <div class="more"><button class="outline" id="more" hidden>Xem thêm loài <span aria-hidden="true">↓</span></button></div>
+    </section>
+    <section id="ban-do" class="map-section">
+      <div class="wrap section">
+        <div class="section-heading"><div><p class="kicker">PHÂN BỐ ĐỊA LÝ</p><h2>Bản đồ ghi nhận</h2></div>
+          <div class="map-filter"><label for="map-group">Nhóm thủy sinh</label><select id="map-group"><option value="all">Tất cả</option><option value="fish">Cá</option><option value="shrimp">Tôm</option><option value="crab">Cua</option></select></div>
+        </div>
+        <p class="section-copy">Chọn một điểm trên bản đồ hoặc một bản ghi trong danh sách để xem nguồn.</p>
+        <div class="map-layout">
+          <div class="map-panel">
+            <canvas id="map" aria-label="Bản đồ các điểm ghi nhận. Có thể chọn các điểm bằng danh sách bản ghi bên cạnh."></canvas>
+            <div class="map-zoom" role="group" aria-label="Thu phóng bản đồ">
+              <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
+              <button type="button" id="zoom-out" aria-label="Thu nhỏ">−</button>
+              <button type="button" id="zoom-reset" aria-label="Đặt lại bản đồ">⟲</button>
+            </div>
+            <div class="map-legend"><span class="fish">Cá</span><span class="shrimp">Tôm</span><span class="crab">Cua</span></div>
+            <a class="map-credit" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+          </div>
+          <aside class="map-list">
+            <h3>Bản ghi</h3>
+            <p id="map-summary" aria-live="polite">Đang tải bản ghi…</p>
+            <div id="map-selection" aria-live="polite"></div>
+            <div id="record-list" tabindex="0" aria-label="Danh sách bản ghi"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="du-lieu" class="wrap section data-section">
+      <p class="kicker">DỮ LIỆU MỞ</p>
+      <h2>Nguồn dữ liệu</h2>
+      <p class="section-copy">Bản demo chọn các bản ghi hiện diện tại Việt Nam có tọa độ, qua bộ lọc tọa độ của GBIF và có giấy phép CC0 hoặc CC BY 4.0. Danh mục chỉ bao gồm các loài được chọn cho demo.</p>
+      <div class="data-actions"><button id="download" class="primary" disabled>Tải bản ghi CSV <span aria-hidden="true">↓</span></button><a class="outline" href="https://www.gbif.org/occurrence/search?country=VN" target="_blank" rel="noopener">Tra cứu trên GBIF ↗</a></div>
+      <p id="snapshot-date" class="muted"></p>
+      <details><summary>Bộ dữ liệu và cách trích dẫn</summary><div id="datasets"></div></details>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>Atlas Thủy Sinh<small>VIỆT NAM</small></span></a><span>Dữ liệu từ <a href="https://www.gbif.org/">GBIF</a> · Ảnh minh họa tạo bằng AI</span><a href="#main">Về đầu trang ↑</a></div></footer>
+  <dialog id="species-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Đóng chi tiết loài">×</button></form>
+    <div id="dialog-content"></div>
+  </dialog>
+  <noscript>Trang cần JavaScript để hiển thị dữ liệu, bộ lọc và bản đồ.</noscript>
+</body>
+</html>
